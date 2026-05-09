@@ -1,0 +1,121 @@
+{
+    "taxpayer_type": [
+
+        {
+            "code": "exempt",
+            "name_en": "Exempt Taxpayer",
+            "name_kh": "រួចពន្ធ",
+            "annual_turnover": {
+                "min": 0,
+                "max": 249999999
+            }
+        },
+
+        {
+            "code": "small",
+            "name_en": "Small Taxpayer",
+            "name_kh": "អ្នកជាប់ពន្ធតូច",
+            "annual_turnover": {
+                "min": 250000000,
+                "max": 700000000
+            }
+        },
+        {
+            "code": "medium",
+            "name_en": "Medium Taxpayer",
+            "name_kh": "អ្នកជាប់ពន្ធមធ្យម",
+            "annual_turnover": {
+                "min": 700000001,
+                "max": 4000000000
+            }
+        },
+        {
+            "code": "large",
+            "name_en": "Large Taxpayer",
+            "name_kh": "អ្នកជាប់ពន្ធធំ",
+            "annual_turnover": {
+                "min": 4000000001,
+                "max": 9999999999
+            }
+        },
+        {
+            "code": "advanced_large",
+            "name_en": "Large Taxpayer (Income over 10,000 Million Riels per year)",
+            "name_kh": "អ្ន​ក​ជា​ប់​ព​ន្ធ​ធំ (ផ​ល​រ​ប​រ​ប្រ​ចាំ​ឆ្នាំ​លើ​ស​ពី ១​០ ០​០​០ លា​ន​រៀ​ល)",
+            "annual_turnover": {
+                "min": 10000000000,
+                "max": null
+            }
+        }
+    ],
+
+    "salary_tax": {
+        "resident_brackets": [
+            {
+                "min": 0,
+                "max": 1500000,
+                "rate": 0,
+                "deduction": 0
+            },
+            {
+                "min": 1500001,
+                "max": 2000000,
+                "rate": 0.05,
+                "deduction": 75000
+            },
+            {
+                "min": 2000001,
+                "max": 8500000,
+                "rate": 0.1,
+                "deduction": 175000
+            },
+            {
+                "min": 8500001,
+                "max": 12500000,
+                "rate": 0.15,
+                "deduction": 600000
+            },
+            {
+                "min": 12500001,
+                "max": null,
+                "rate": 0.2,
+                "deduction": 1225000
+            }
+        ],
+        "non_resident_brackets": [
+            {
+                "min": 0,
+                "max": null,
+                "rate": 0.2,
+                "deduction": 0
+            }
+        ],
+        "family_allowance": {
+            "spouse": 150000,
+            "child": 150000
+        }
+    },
+
+    "patent_rate": 
+    {
+        "exempt": 0,
+        "small": 400000,
+        "medium": 1200000,
+        "large": 3000000,
+        "advanced_large": 5000000,
+        "extra_branch_in_other_provinces": 3000000
+    },
+
+    "vat_rate": 0.1,
+
+    "withholding_tax": {
+        "services": 0.15,
+        "rent": 0.1,
+        "fringe_benefit_tax": 0.2
+    },
+
+    "public_lighting_tax": 0.02,
+
+    "accomadation_tax": 0.02
+
+}

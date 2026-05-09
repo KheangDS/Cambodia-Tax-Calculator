@@ -4,6 +4,19 @@ import math
 from pathlib import Path
 import streamlit as st
 
+from calculations import (
+    progressive_salary_tax,
+    salary_tax_calculator,
+    property_tax,
+    profit_tax,
+    advanced_tax,
+    vat,
+    patent_tax,
+    stamp_tax,
+    rental_tax,
+    vehicle_tax_ev,
+)
+
 
 # ---------------------------
 # Page setup
@@ -448,106 +461,6 @@ def khr(value: float) -> str:
 
 def pct(value: float) -> str:
     return f"{value:.1f}%"
-
-
-def progressive_salary_tax(monthly_salary: float) -> float:
-    """
-    Cambodia monthly salary tax for residents.
-    Rates are applied progressively by bracket.
-    """
-    brackets = [
-        (1_500_000, 0.00),
-        (2_000_000, 0.05),
-        (8_500_000, 0.10),
-        (12_500_000, 0.15),
-        (math.inf, 0.20),
-    ]
-
-    tax = 0.0
-    previous_limit = 0.0
-
-    for upper, rate in brackets:
-        taxable_slice = max(0.0, min(monthly_salary, upper) - previous_limit)
-        tax += taxable_slice * rate
-        previous_limit = upper
-        if monthly_salary <= upper:
-            break
-
-    return tax
-
-
-def salary_tax_calculator(resident: bool, cash_salary: float, fringe_benefits: float) -> tuple[float, float, float]:
-    cash_tax = progressive_salary_tax(cash_salary) if resident else cash_salary * 0.20
-    fringe_tax = fringe_benefits * 0.20 if fringe_benefits > 0 else 0.0
-    total = cash_tax + fringe_tax
-    return cash_tax, fringe_tax, total
-
-
-def property_tax(assessed_value: float) -> float:
-    threshold = 100_000_000
-    taxable_base = max(0.0, assessed_value - threshold)
-    return taxable_base * 0.001
-
-
-def profit_tax(taxable_profit: float, rate_percent: float = 20.0) -> float:
-    return taxable_profit * (rate_percent / 100.0)
-
-
-def advanced_tax(income: float, rate_percent: float = 1.0) -> float:
-    """
-    Advanced tax for business with 1% income rate.
-    Used as simplified tax regime for small businesses.
-    """
-    return income * (rate_percent / 100.0)
-
-
-def vat(amount: float, rate_percent: float = 10.0) -> float:
-    return amount * (rate_percent / 100.0)
-
-
-def patent_tax(category: str, turnover: float, extra_branches: int = 0) -> float:
-    if category == "Small":
-        base = 400_000
-    elif category == "Medium":
-        base = 1_200_000
-    else:
-        base = 5_000_000 if turnover > 10_000_000_000 else 3_000_000
-
-    if category == "Large" and extra_branches > 0:
-        base += 3_000_000 * extra_branches
-
-    return base
-
-
-def stamp_tax(kind: str, value: float, manual_fee: float = 0.0) -> float:
-    rates = {
-        "Asset transfer": 0.04,
-        "Share transfer": 0.001,
-        "Government contract": 0.001,
-    }
-    if kind in rates:
-        return value * rates[kind]
-    return manual_fee
-
-
-def rental_tax(monthly_rent: float, months: int, resident: bool = True) -> float:
-    annual = monthly_rent * months
-    rate = 0.10 if resident else 0.14
-    return annual * rate
-
-
-def vehicle_tax_ev(hp_band: str, age_band: str) -> int:
-    table = {
-        "Up to 150 hp": {"First 5 years": 100_000, "6-10 years": 80_000, "11+ years": 60_000},
-        "150-200 hp": {"First 5 years": 150_000, "6-10 years": 100_000, "11+ years": 80_000},
-        "200-250 hp": {"First 5 years": 300_000, "6-10 years": 150_000, "11+ years": 100_000},
-        "250-300 hp": {"First 5 years": 500_000, "6-10 years": 250_000, "11+ years": 150_000},
-        "Over 300 hp": {"First 5 years": 800_000, "6-10 years": 400_000, "11+ years": 200_000},
-    }
-    return table[hp_band][age_band]
-
-
-# ---------------------------
 # UI helpers
 # ---------------------------
 def escape(value: object) -> str:
